@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String  @id @default(uuid())
+  email        String  @unique
+  username     String?
+  passwordHash String
+
+  refreshToken RefreshToken[]
+  folder       Folder[]
+  files        File[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String
+  familyId  String
+  revoked   Boolean  @default(false)
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Folder {
+  id        String      @id @default(uuid())
+  name      String
+  parentId  String?
+  parent    Folder?     @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Folder[]    @relation("FolderHierarchy")
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  file      File[]
+  shareLink ShareLink[]
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  // Nested folders: unique name per user per parent
+  @@unique([userId, name, parentId], where: { parentId: { not: null } }, map: "folder_name_nested_unique")
+  // Root folders: unique name per user at root level
+  @@unique([userId, name], where: { parentId: null }, map: "folder_name_root_unique")
+}
+
+model File {
+  id         String   @id @default(uuid())
+  name       String
+  size       Int
+  mimeType   String
+  storageUrl String
+  folderId   String?
+  folder     Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  uploadedAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
+model ShareLink {
+  id        String   @id @default(uuid())
+  folderId  String
+  folder    Folder   @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "types": ["node"] // Ensures Node built-ins are recognized here
+  },
+  "include": ["src/**/*"]
+}

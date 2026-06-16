@@ -1,0 +1,34 @@
+# --- Dependencies & Package Managers ---
+node_modules/
+.pnpm-debug.log*
+
+# --- Environment Variables & Secrets ---
+.env
+*.env
+.env.*
+!.env.example     # DO NOT ignore example files so they can be committed
+
+# --- Operational / Build Outputs ---
+dist/
+build/
+.cache/
+
+# --- IDEs & System Files ---
+.DS_Store
+# IDEs and Editors
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+
+# --- Logs ---
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -1,0 +1,8 @@
+packages:
+  - 'apps/*'
+  - 'libs/*'
+  - 'apps/api/libs/*'
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: false
+  prisma: true

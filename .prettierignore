@@ -1,0 +1,18 @@
+# Dependencies and package locks
+node_modules/
+pnpm-lock.yaml
+
+# Build and compilation directories
+dist/
+build/
+.turbo/
+.cache/
+
+# Local database or Prisma output
+prisma/migrations/
+*.db
+
+# System and IDE folders
+.vscode/
+.idea/
+.DS_Store
